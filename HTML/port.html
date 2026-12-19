@@ -1,0 +1,1438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wildan's Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../STYLES/port.css" />
+  </head>
+  <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <a href="#home" class="logo" id="logoText">My Portfolio</a>
+        <div class="topbar-meta">
+          <span class="location">Jakarta, Indonesia</span>
+          <span class="clock" id="clock">--:--:-- WIB</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="personalize-wrap">
+          <button
+            type="button"
+            class="settings-btn"
+            id="settingsToggle"
+            aria-expanded="false"
+            aria-controls="personalizePanel"
+            aria-label="Open personalization settings"
+          >
+            <svg
+              class="settings-gear"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"
+              />
+            </svg>
+            <span class="settings-btn-label" data-i18n="personalizeBtn"
+              >Personalize</span
+            >
+          </button>
+
+          <div
+            class="personalize-panel"
+            id="personalizePanel"
+            role="dialog"
+            aria-label="Personalization settings"
+            hidden
+          >
+            <div class="personalize-head">
+              <div>
+                <span class="personalize-kicker">PREFERENCES</span>
+                <h2 data-i18n="personalizeTitle">Personalization</h2>
+              </div>
+              <button
+                type="button"
+                class="personalize-close"
+                id="settingsClose"
+                aria-label="Close personalization settings"
+              >
+                &times;
+              </button>
+            </div>
+
+            <div class="personalize-group">
+              <span class="personalize-label" data-i18n="prefTheme">Theme</span>
+              <div
+                class="segmented-control"
+                role="group"
+                aria-label="Theme mode"
+              >
+                <button
+                  type="button"
+                  class="seg-btn active"
+                  data-pref="theme"
+                  data-value="dark"
+                  data-i18n="themeDark"
+                >
+                  Dark
+                </button>
+                <button
+                  type="button"
+                  class="seg-btn"
+                  data-pref="theme"
+                  data-value="light"
+                  data-i18n="themeLight"
+                >
+                  Light
+                </button>
+              </div>
+            </div>
+
+            <div class="personalize-group">
+              <span class="personalize-label" data-i18n="prefLanguage"
+                >Language</span
+              >
+              <div class="segmented-control" role="group" aria-label="Language">
+                <button
+                  type="button"
+                  class="seg-btn active"
+                  data-pref="lang"
+                  data-value="en"
+                >
+                  English
+                </button>
+                <button
+                  type="button"
+                  class="seg-btn"
+                  data-pref="lang"
+                  data-value="id"
+                >
+                  Indonesia
+                </button>
+              </div>
+            </div>
+
+            <div class="personalize-group">
+              <span class="personalize-label" data-i18n="prefWeight"
+                >Font Weight</span
+              >
+              <div
+                class="segmented-control"
+                role="group"
+                aria-label="Font weight"
+              >
+                <button
+                  type="button"
+                  class="seg-btn active"
+                  data-pref="weight"
+                  data-value="400"
+                  data-i18n="weightRegular"
+                >
+                  Regular
+                </button>
+                <button
+                  type="button"
+                  class="seg-btn"
+                  data-pref="weight"
+                  data-value="500"
+                  data-i18n="weightMedium"
+                >
+                  Medium
+                </button>
+                <button
+                  type="button"
+                  class="seg-btn"
+                  data-pref="weight"
+                  data-value="600"
+                  data-i18n="weightBold"
+                >
+                  Bold
+                </button>
+              </div>
+            </div>
+
+            <div class="personalize-group">
+              <span class="personalize-label" data-i18n="prefSize"
+                >Text Size</span
+              >
+              <div
+                class="segmented-control"
+                role="group"
+                aria-label="Text size"
+              >
+                <button
+                  type="button"
+                  class="seg-btn"
+                  data-pref="size"
+                  data-value="compact"
+                  data-i18n="sizeCompact"
+                >
+                  Compact
+                </button>
+                <button
+                  type="button"
+                  class="seg-btn active"
+                  data-pref="size"
+                  data-value="default"
+                  data-i18n="sizeDefault"
+                >
+                  Default
+                </button>
+                <button
+                  type="button"
+                  class="seg-btn"
+                  data-pref="size"
+                  data-value="large"
+                  data-i18n="sizeLarge"
+                >
+                  Large
+                </button>
+              </div>
+            </div>
+
+            <div class="personalize-group">
+              <span class="personalize-label" data-i18n="prefMotion"
+                >Motion</span
+              >
+              <div
+                class="segmented-control"
+                role="group"
+                aria-label="Animation preference"
+              >
+                <button
+                  type="button"
+                  class="seg-btn active"
+                  data-pref="motion"
+                  data-value="full"
+                  data-i18n="motionFull"
+                >
+                  Animated
+                </button>
+                <button
+                  type="button"
+                  class="seg-btn"
+                  data-pref="motion"
+                  data-value="reduced"
+                  data-i18n="motionReduced"
+                >
+                  Reduced
+                </button>
+              </div>
+            </div>
+
+            <div class="personalize-footer">
+              <button
+                type="button"
+                class="chip-btn"
+                id="resetPrefsBtn"
+                data-i18n="prefReset"
+              >
+                Reset Defaults
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <!-- ===== PRE-PORTFOLIO LANDING PAGE ===== -->
+      <section
+        class="intro-landing"
+        id="introLanding"
+        aria-label="Introduction"
+      >
+        <div class="intro-grid-bg" aria-hidden="true"></div>
+        <div class="intro-inner">
+          <span class="intro-kicker" data-i18n="landingKicker"
+            >PORTFOLIO // REZKY WILDAN IFTHIKHAR</span
+          >
+          <h1 class="intro-title">
+            <span class="intro-title-line" data-i18n="landingTitle"
+              >How do I work?</span
+            >
+            <span class="intro-title-sub" data-i18n="landingPrompt"
+              >Scroll down</span
+            >
+          </h1>
+          <p class="intro-desc" data-i18n="landingDesc">
+            Networking, web development, and cyber security are the areas I
+            study and practice. Scroll down to see my work.
+          </p>
+
+          <div class="intro-steps" aria-hidden="true">
+            <div class="intro-step-pill" style="--step-delay: 0.15s">
+              <span>01</span>
+              <strong data-i18n="landingStep1">Plan</strong>
+            </div>
+            <div class="intro-step-pill" style="--step-delay: 0.3s">
+              <span>02</span>
+              <strong data-i18n="landingStep2">Build</strong>
+            </div>
+            <div class="intro-step-pill" style="--step-delay: 0.45s">
+              <span>03</span>
+              <strong data-i18n="landingStep3">Test</strong>
+            </div>
+          </div>
+
+          <a href="#home" class="scroll-cue" id="scrollCue">
+            <span class="scroll-cue-text" data-i18n="landingScrollBtn"
+              >See my portfolio</span
+            >
+            <span class="scroll-cue-track" aria-hidden="true">
+              <span class="scroll-cue-dot"></span>
+            </span>
+            <svg
+              class="scroll-cue-arrow"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- ===== HERO ===== -->
+      <section class="hero" id="home">
+        <div class="hero-text">
+          <span class="section-kicker">SMKN 26 JAKARTA // SIJA</span>
+          <h2 class="hero-title" data-i18n="heroGreeting">Hi, I'm Wildan</h2>
+          <p class="hero-role" data-i18n="heroRole">
+            Student at SMKN 26 Jakarta
+          </p>
+          <p class="hero-summary" data-i18n="heroSummary">
+            I build websites, learn how networks work, and practice the basics
+            of cyber security. Based in Jakarta.
+          </p>
+
+          <div class="cta-group">
+            <a href="#whoami" class="cta-btn cta-btn-primary">
+              <span data-i18n="ctaWhoAmI">Get to Know Me</span>
+            </a>
+            <a href="#projects" class="cta-btn">
+              <span data-i18n="ctaProjects">See Projects &lt;/&gt;</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/rezky-wildan-ifthikhar-bb8b1542a"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cta-btn cta-btn-icon"
+            >
+              <img
+                src="../ASSETS/contact-icon/linkedin.png"
+                alt=""
+                width="16"
+                height="16"
+              />
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href="https://github.com/dhanniftikhar"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cta-btn cta-btn-icon"
+            >
+              <img
+                src="../ASSETS/contact-icon/github.png"
+                alt=""
+                width="16"
+                height="16"
+                class="icon-adapt"
+              />
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <article
+          class="identity-card"
+          id="identityCard"
+          aria-label="Student identification details"
+        >
+          <div class="identity-card-header">
+            <span class="identity-card-label" data-i18n="heroCardLabel"
+              >Student ID</span
+            >
+            <span class="identity-card-number" data-i18n="heroCardNumber"
+              >PROFILE / 01</span
+            >
+          </div>
+          <div class="identity-card-content">
+            <img
+              class="identity-photo"
+              src="../ASSETS/photoMe/photo1.jpg"
+              alt="Portrait of Rezky Wildan Ifthikhar"
+            />
+            <dl class="identity-details">
+              <div>
+                <dt data-i18n="fullName">Full Name</dt>
+                <dd>Rezky Wildan Ifthikhar</dd>
+              </div>
+              <div>
+                <dt>Program</dt>
+                <dd>Sistem Informasi Jaringan dan Aplikasi</dd>
+              </div>
+              <div>
+                <dt data-i18n="school">School</dt>
+                <dd>SMKN 26 Jakarta</dd>
+              </div>
+              <div>
+                <dt data-i18n="location">Location</dt>
+                <dd>Jakarta, Indonesia</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="identity-card-footer">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="focus"
+              >Focus: Fullstack Web, Cyber Security &amp; Networking</span
+            >
+          </div>
+        </article>
+      </section>
+
+      <!-- ===== LET'S SEE WHO I AM (DEDICATED PAGE LAYOUT) ===== -->
+      <section class="whoami-page reveal-section" id="whoami">
+        <div class="whoami-shell">
+          <div class="whoami-intro">
+            <span class="section-kicker" data-i18n="whoamiKicker"
+              >01 / WHO I AM</span
+            >
+            <h2 class="whoami-display" data-i18n="whoamiTitle">
+              Get to Know Me
+            </h2>
+            <p class="whoami-lead" data-i18n="whoamiLead">
+              I'm a student who likes building websites and figuring out how
+              networks and security work. These are the three areas I focus on.
+            </p>
+
+            <div class="whoami-portrait-panel">
+              <div class="whoami-photo-frame">
+                <img
+                  src="../ASSETS/photoMe/photo1.jpg"
+                  alt="Rezky Wildan Ifthikhar"
+                  id="whoamiPhoto"
+                />
+              </div>
+              <div class="whoami-photo-meta">
+                <span class="whoami-photo-caption" id="whoamiPhotoCaption"
+                  >Everyday photo</span
+                >
+                <div
+                  class="whoami-photo-switch"
+                  role="group"
+                  aria-label="Switch profile portrait"
+                >
+                  <button
+                    type="button"
+                    class="chip-btn active"
+                    data-photo="../ASSETS/photoMe/photo1.jpg"
+                    data-caption="Everyday photo"
+                  >
+                    Everyday
+                  </button>
+                  <button
+                    type="button"
+                    class="chip-btn"
+                    data-photo="../ASSETS/photoMe/photo2.jpg"
+                    data-caption="Academic photo"
+                  >
+                    Academic
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="whoami-metrics">
+              <div class="metric-tile">
+                <strong>07</strong>
+                <span data-i18n="verifCertif">Certificates</span>
+              </div>
+              <div class="metric-tile">
+                <strong>03</strong>
+                <span data-i18n="coreTracks">Focus Areas</span>
+              </div>
+              <div class="metric-tile">
+                <strong>2026–2030</strong>
+                <span>SIJA Program</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="whoami-explorer">
+            <div
+              class="explorer-tabs"
+              role="tablist"
+              aria-label="Core capabilities"
+            >
+              <button
+                type="button"
+                class="explorer-tab active"
+                role="tab"
+                aria-selected="true"
+                data-pillar="fullstack"
+              >
+                01. Fullstack Web
+              </button>
+              <button
+                type="button"
+                class="explorer-tab"
+                role="tab"
+                aria-selected="false"
+                data-pillar="security"
+              >
+                02. Cyber Security
+              </button>
+              <button
+                type="button"
+                class="explorer-tab"
+                role="tab"
+                aria-selected="false"
+                data-pillar="networking"
+              >
+                03. Networking
+              </button>
+            </div>
+
+            <div class="explorer-panel" id="whoamiPanel" role="tabpanel">
+              <span class="explorer-code" id="pillarCode" data-i18n="disc1"
+                >AREA / 01</span
+              >
+              <h3 id="pillarTitle">Fullstack Web Development</h3>
+              <p
+                class="explorer-desc"
+                id="pillarDesc"
+                data-i18n="pillarDesc"
+              ></p>
+
+              <div class="explorer-columns">
+                <div class="explorer-block">
+                  <h4 data-i18n="expBlock">What I Do</h4>
+                  <ul
+                    id="pillarDeliverables"
+                    data-i18n="pillarDeliverables"
+                  ></ul>
+                </div>
+                <div class="explorer-block">
+                  <h4 data-i18n="activeStack">Tools I Use</h4>
+                  <div class="explorer-tags" id="pillarTags"></div>
+                </div>
+              </div>
+
+              <div class="explorer-footer">
+                <span id="pillarCred"></span>
+                <a
+                  href="#achievement"
+                  class="inline-action"
+                  data-i18n="viewCertif"
+                  >View Certificates</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ABOUT ME ===== -->
+      <section class="about reveal-section" id="about">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="aboutKicker"
+            >02 / BACKGROUND</span
+          >
+          <h2 data-i18n="aboutTitle">About Me</h2>
+        </div>
+        <div class="about-grid">
+          <p class="about-statement" data-i18n="abtStat">
+            I'm Rezky Wildan Ifthikhar, a vocational high school (SMK) student
+            majoring in Network Information Systems and Applications (SIJA) at
+            SMKN 26 Jakarta. I'm interested in fullstack web development, cyber
+            security, and networking, and I keep learning by working on projects
+            and trying new things.
+          </p>
+          <div class="about-pillars">
+            <div class="about-pill-card">
+              <span class="about-pill-index">A</span>
+              <div>
+                <h3 data-i18n="abtPill">How Things Work</h3>
+                <p data-i18n="abtDesc">
+                  I like knowing what happens behind a page, from the network to
+                  the code.
+                </p>
+              </div>
+            </div>
+            <div class="about-pill-card">
+              <span class="about-pill-index">B</span>
+              <div>
+                <h3 data-i18n="abtPill2">Learning by Doing</h3>
+                <p data-i18n="abtDesc2">
+                  I practice through coding camps, lab exercises, and projects
+                  on GitHub.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== EDUCATIONAL BACKGROUND ===== -->
+      <section class="education reveal-section" id="education">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="eduKicker"
+            >03 / ACADEMIC PATH</span
+          >
+          <h2 data-i18n="eduTitle">Educational Background</h2>
+          <p class="section-subtitle" data-i18n="eduSubtitle">
+            Click a stage to highlight it.
+          </p>
+        </div>
+
+        <ol class="education-timeline">
+          <li class="education-item" data-stage="sd">
+            <span class="education-marker" aria-hidden="true"></span>
+            <article class="education-card" tabindex="0">
+              <div class="education-meta">
+                <span class="education-stage" data-i18n="eduStage1"
+                  >01 / ELEMENTARY SCHOOL</span
+                >
+                <span class="education-years">2017–2023</span>
+              </div>
+              <h3>SDN Cempaka Baru 09</h3>
+              <p class="education-note" data-i18n="eduNote1">
+                Learned the basics of reading, math, and using a computer.
+              </p>
+              <img
+                src="../ASSETS/Foto sekolah/sdn.jpg"
+                alt="SDN Cempaka Baru 09"
+                class="education-photo"
+                width="400"
+                height="260"
+              />
+            </article>
+          </li>
+
+          <li class="education-item" data-stage="smp">
+            <span class="education-marker" aria-hidden="true"></span>
+            <article class="education-card" tabindex="0">
+              <div class="education-meta">
+                <span class="education-stage" data-i18n="eduStage2"
+                  >02 / JUNIOR HIGH SCHOOL</span
+                >
+                <span class="education-years">2023–2026</span>
+              </div>
+              <h3>MTsN 39 Jakarta Utara</h3>
+              <p class="education-note" data-i18n="eduNote2">
+                Started teaching myself the basics of web development.
+              </p>
+              <img
+                src="../ASSETS/Foto sekolah/mtsn.jpg"
+                alt="MTsN 39 Jakarta Utara"
+                class="education-photo"
+                width="400"
+                height="260"
+              />
+            </article>
+          </li>
+
+          <li class="education-item is-highlighted" data-stage="smk">
+            <span class="education-marker" aria-hidden="true"></span>
+            <article class="education-card" tabindex="0">
+              <div class="education-meta">
+                <span class="education-stage" data-i18n="eduStage3"
+                  >03 / VOCATIONAL HIGH SCHOOL</span
+                >
+                <span class="education-years">2026–2030</span>
+              </div>
+              <h3>SMKN 26 Jakarta</h3>
+              <p class="education-note" data-i18n="eduNote3">
+                Majoring in Sistem Informasi Jaringan dan Aplikasi (SIJA), with
+                a focus on networking, cyber security, and fullstack web
+                development.
+              </p>
+              <img
+                src="../ASSETS/Foto sekolah/smk.jpg"
+                alt="SMKN 26 Jakarta"
+                class="education-photo"
+                width="600"
+                height="400"
+              />
+            </article>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ===== SKILLS ===== -->
+      <section class="skills reveal-section" id="skills">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="skillsKicker"
+            >04 / TECHNICAL TOOLKIT</span
+          >
+          <h2 data-i18n="skillsTitle">Skills</h2>
+          <p class="section-subtitle" data-i18n="skillsSubtitle">
+            Click any tool to see how I use it. You can also drag the row.
+          </p>
+        </div>
+
+        <div class="skills-toolbar">
+          <div
+            class="filter-group"
+            id="skillFilters"
+            role="group"
+            aria-label="Filter skills"
+          >
+            <button type="button" class="chip-btn active" data-filter="all">
+              All
+            </button>
+            <button type="button" class="chip-btn" data-filter="web">
+              Web &amp; Code
+            </button>
+            <button type="button" class="chip-btn" data-filter="security">
+              Cyber Security
+            </button>
+            <button type="button" class="chip-btn" data-filter="tooling">
+              Workflow
+            </button>
+          </div>
+          <button type="button" class="chip-btn" id="skillsPlayToggle">
+            Pause
+          </button>
+        </div>
+
+        <div
+          class="skills-slider"
+          id="skillsSlider"
+          tabindex="0"
+          role="region"
+          aria-label="Programming languages and skills"
+        >
+          <ul class="skills-track" id="skillsTrack">
+            <li class="skill-item" data-category="web" data-skill="HTML">
+              <span class="skill-icon">
+                <img src="../ASSETS/skills-icon/html.png" alt="" />
+              </span>
+              <span>HTML</span>
+            </li>
+            <li class="skill-item" data-category="web" data-skill="CSS">
+              <span class="skill-icon">
+                <img src="../ASSETS/skills-icon/css.png" alt="" />
+              </span>
+              <span>CSS</span>
+            </li>
+            <li class="skill-item" data-category="web" data-skill="JavaScript">
+              <span class="skill-icon">
+                <img src="../ASSETS/skills-icon/javascript.png" alt="" />
+              </span>
+              <span>JavaScript</span>
+            </li>
+            <li
+              class="skill-item"
+              data-category="web security"
+              data-skill="Python"
+            >
+              <span class="skill-icon">
+                <img src="../ASSETS/skills-icon/python.png" alt="" />
+              </span>
+              <span>Python</span>
+            </li>
+            <li
+              class="skill-item"
+              data-category="security"
+              data-skill="Kali Linux"
+            >
+              <span class="skill-icon">
+                <img src="../ASSETS/skills-icon/kali-linux.png" alt="" />
+              </span>
+              <span>Kali Linux</span>
+            </li>
+            <li
+              class="skill-item"
+              data-category="security"
+              data-skill="Burp Suite"
+            >
+              <span class="skill-icon">
+                <img src="../ASSETS/skills-icon/burp-suite.png" alt="" />
+              </span>
+              <span>Burp Suite</span>
+            </li>
+            <li
+              class="skill-item"
+              data-category="security"
+              data-skill="Wireshark"
+            >
+              <span class="skill-icon">
+                <img src="../ASSETS/skills-icon/wireshark.png" alt="" />
+              </span>
+              <span>Wireshark</span>
+            </li>
+            <li class="skill-item" data-category="tooling" data-skill="Git">
+              <span class="skill-icon">
+                <img src="../ASSETS/skills-icon/git.png" alt="" />
+              </span>
+              <span>Git</span>
+            </li>
+            <li class="skill-item" data-category="tooling" data-skill="GitHub">
+              <span class="skill-icon">
+                <img
+                  src="../ASSETS/contact-icon/github.png"
+                  alt=""
+                  class="icon-adapt-dark"
+                />
+              </span>
+              <span>GitHub</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="skill-inspector" id="skillInspector" aria-live="polite">
+          <div class="skill-inspector-head">
+            <span class="skill-inspector-badge" id="skillInspectorTag"
+              >WEB &amp; CODE</span
+            >
+            <h3 id="skillInspectorName">HTML</h3>
+          </div>
+          <p id="skillInspectorDesc">
+            Writing semantic HTML5 for pages, forms, and accessible structure.
+          </p>
+        </div>
+
+        <div class="card-grid capability-grid">
+          <article class="card">
+            <span class="card-index">01</span>
+            <h3>Programming</h3>
+            <p data-i18n="programming">
+              HTML, CSS, JavaScript, and Python for responsive pages and basic
+              logic.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-index">02</span>
+            <h3>Networking</h3>
+            <p data-i18n="networking">
+              Basic network setup, IP addressing, and troubleshooting connection
+              problems.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-index">03</span>
+            <h3>Cyber Security</h3>
+            <p data-i18n="cysec">
+              Basic security concepts, inspecting network traffic, and ways to
+              defend a system.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-index">04</span>
+            <h3>Cloud Computing</h3>
+            <p data-i18n="cloud">
+              The basics of cloud platforms, deployment, and web services.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== PROJECTS ===== -->
+      <section class="projects reveal-section" id="projects">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="projectsKicker"
+            >05 / SELECTED WORK</span
+          >
+          <h2 data-i18n="projectsTitle">Projects</h2>
+          <p class="section-subtitle" data-i18n="projectsSubtitle">
+            Filter by category or click a project to see the details.
+          </p>
+        </div>
+
+        <div
+          class="filter-group projects-filter"
+          id="projectFilters"
+          role="group"
+          aria-label="Filter projects"
+        >
+          <button
+            type="button"
+            class="chip-btn active"
+            data-project-filter="all"
+          >
+            All
+          </button>
+          <button type="button" class="chip-btn" data-project-filter="Web">
+            Web
+          </button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </section>
+
+      <!-- ===== PROJECT BOX ===== -->
+      <section class="project-box reveal-section" id="projectbox">
+        <div class="project-box-layout">
+          <div class="project-box-aside">
+            <span class="section-kicker" data-i18n="boxKicker"
+              >06 / COLLABORATE</span
+            >
+            <h2 data-i18n="boxTitle">Project Box</h2>
+            <p class="project-box-intro" data-i18n="boxIntro">
+              Share feedback, suggestions, or an idea for a future project.
+            </p>
+            <div class="quick-topics">
+              <span class="quick-topics-label" data-i18n="quickTopic"
+                >Quick topics:</span
+              >
+              <div class="quick-topics-list" id="quickTopics">
+                <button
+                  type="button"
+                  class="chip-btn"
+                  data-topic="Feedback"
+                  data-i18n="feedback"
+                >
+                  Feedback
+                </button>
+                <button
+                  type="button"
+                  class="chip-btn"
+                  data-topic="Suggestion"
+                  data-i18n="suggestion"
+                >
+                  Suggestion
+                </button>
+                <button
+                  type="button"
+                  class="chip-btn"
+                  data-topic="Project idea"
+                  data-i18n="projectIdea"
+                >
+                  Project idea
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <form
+            class="project-form"
+            id="projectSubmissionForm"
+            action="https://formsubmit.co/dhanniftikhar@gmail.com"
+            method="POST"
+          >
+            <input
+              type="hidden"
+              name="_subject"
+              value="New Portfolio Project Box message"
+            />
+            <div class="project-form-field">
+              <label for="projectSubmissionType" data-i18n="quest1"
+                >What would you like to share?</label
+              >
+              <select id="projectSubmissionType" name="type" required>
+                <option value="" selected disabled data-i18n="selectTopic">
+                  Select a topic
+                </option>
+                <option value="Feedback" data-i18n="feedback">Feedback</option>
+                <option value="Suggestion" data-i18n="suggestion">
+                  Suggestion
+                </option>
+                <option value="Project idea" data-i18n="projectIdea">
+                  Project idea
+                </option>
+              </select>
+            </div>
+            <div class="project-form-row">
+              <div class="project-form-field">
+                <label for="projectSubmissionName" data-i18n="name"
+                  >Name <span data-i18n="optional">(optional)</span></label
+                >
+                <input
+                  id="projectSubmissionName"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  maxlength="80"
+                  placeholder="Your name"
+                />
+              </div>
+              <div class="project-form-field">
+                <label for="projectSubmissionEmail"
+                  >Email <span data-i18n="optional">(optional)</span></label
+                >
+                <input
+                  id="projectSubmissionEmail"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="254"
+                  placeholder="you@example.com"
+                />
+              </div>
+            </div>
+            <div class="project-form-field">
+              <div class="label-row">
+                <label for="projectSubmissionMessage" data-i18n="message"
+                  >Your message</label
+                >
+                <span class="char-counter" id="messageCounter">0 / 2000</span>
+              </div>
+              <textarea
+                id="projectSubmissionMessage"
+                name="message"
+                rows="5"
+                maxlength="2000"
+                placeholder="Tell me what you think or describe your project idea..."
+                required
+              ></textarea>
+            </div>
+            <div class="form-actions">
+              <button
+                class="project-submit"
+                type="submit"
+                data-i18n="sendMessage"
+              >
+                Send Message
+              </button>
+            </div>
+            <p
+              class="project-form-note project-form-status"
+              id="projectFormStatus"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===== ACHIEVEMENT ===== -->
+      <section class="achievement reveal-section" id="achievement">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="awardsKicker"
+            >07 / CERTIFICATES</span
+          >
+          <h2 data-i18n="awardsTitle">Certificates</h2>
+          <p class="section-subtitle" data-i18n="awardsSubtitle">
+            Filter by category, or click the certificate to enlarge it.
+          </p>
+        </div>
+
+        <div
+          class="filter-group achievement-filter"
+          id="achievementFilters"
+          role="group"
+          aria-label="Filter certificates"
+        >
+          <button type="button" class="chip-btn active" data-cert-filter="all">
+            All
+          </button>
+          <button type="button" class="chip-btn" data-cert-filter="security">
+            Cyber Security
+          </button>
+          <button type="button" class="chip-btn" data-cert-filter="web">
+            Web &amp; Code
+          </button>
+          <button type="button" class="chip-btn" data-cert-filter="general">
+            AI &amp; Literacy
+          </button>
+        </div>
+
+        <div class="carousel">
+          <div
+            class="card carousel-slide achievement-stage"
+            id="achievementSlide"
+            tabindex="0"
+            role="button"
+            aria-label="Open certificate preview"
+          >
+            <div class="achievement-thumb-wrap">
+              <img
+                src=""
+                alt=""
+                id="achievementImage"
+                class="achievement-thumb"
+              />
+            </div>
+            <div class="achievement-meta-row">
+              <span class="achievement-badge" id="achievementBadge"></span>
+              <span class="achievement-hint" data-i18n="achievHint"
+                >Click to enlarge</span
+              >
+            </div>
+            <h3 id="achievementTitle"></h3>
+            <p id="achievementDesc"></p>
+          </div>
+
+          <div class="quote-controls">
+            <button
+              type="button"
+              class="quote-nav-btn"
+              id="achievementPrev"
+              aria-label="Previous certificate"
+            >
+              &lt;
+            </button>
+            <div class="quote-dots" id="achievementDots"></div>
+            <button
+              type="button"
+              class="quote-nav-btn"
+              id="achievementNext"
+              aria-label="Next certificate"
+            >
+              &gt;
+            </button>
+          </div>
+
+          <div
+            class="achievement-thumbs"
+            id="achievementThumbs"
+            aria-label="Certificate quick selector"
+          ></div>
+        </div>
+      </section>
+
+      <!-- ===== DAILY MOTIVATION ENGINE ===== -->
+      <section
+        class="quote-footer reveal-section"
+        id="motivation"
+        aria-label="Daily motivation"
+      >
+        <div class="quote-header">
+          <div class="quote-header-meta">
+            <span class="section-kicker" data-i18n="motivation"
+              >08 / DAILY MOTIVATION</span
+            >
+            <span class="quote-day-badge" id="quoteDayBadge">Daily Pick</span>
+          </div>
+          <div class="quote-header-actions">
+            <button type="button" class="chip-btn" id="quoteShuffleBtn">
+              Shuffle Quote
+            </button>
+            <button
+              type="button"
+              class="chip-btn"
+              id="quoteCustomizeToggle"
+              aria-expanded="false"
+              aria-controls="quoteEditor"
+              data-i18n="custMotivation"
+            >
+              Customize Quotes
+            </button>
+          </div>
+        </div>
+
+        <div class="quote-slide" id="quoteSlide">
+          <div class="quote-photo">
+            <div class="quote-photo-circle" id="quotePhoto">
+              <span
+                class="quote-monogram"
+                id="quoteMonogram"
+                aria-hidden="true"
+              ></span>
+            </div>
+          </div>
+          <blockquote class="quote-text" id="quoteText"></blockquote>
+          <cite class="quote-author" id="quoteAuthor"></cite>
+        </div>
+
+        <div class="quote-controls">
+          <button
+            type="button"
+            class="quote-nav-btn"
+            id="quotePrev"
+            aria-label="Previous quote"
+          >
+            &lt;
+          </button>
+          <div class="quote-dots" id="quoteDots"></div>
+          <button
+            type="button"
+            class="quote-nav-btn"
+            id="quoteNext"
+            aria-label="Next quote"
+          >
+            &gt;
+          </button>
+        </div>
+
+        <div class="quote-editor" id="quoteEditor" hidden>
+          <div class="quote-editor-head">
+            <h3>Manage Quotes</h3>
+            <p>
+              A new quote shows up every day. You can switch quotes or add your
+              own, and they're saved in your browser.
+            </p>
+          </div>
+          <form class="quote-editor-form" id="quoteAddForm">
+            <input
+              type="text"
+              id="customQuoteText"
+              placeholder="Write a quote..."
+              maxlength="240"
+              required
+            />
+            <input
+              type="text"
+              id="customQuoteAuthor"
+              placeholder="Author or source"
+              maxlength="80"
+              required
+            />
+            <button type="submit" class="chip-btn chip-btn-solid">
+              Add Quote
+            </button>
+          </form>
+          <div class="quote-editor-footer">
+            <span class="quote-count" id="quotePoolCount"></span>
+            <div class="quote-editor-btns">
+              <button type="button" class="chip-btn" id="quoteTodayBtn">
+                Back to Today's Pick
+              </button>
+              <button type="button" class="chip-btn" id="quoteDeleteBtn">
+                Delete This Quote
+              </button>
+              <button type="button" class="chip-btn" id="quoteResetBtn">
+                Reset Quotes
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== MODALS ===== -->
+    <div
+      class="modal-overlay"
+      id="certModal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Certificate preview"
+    >
+      <div class="modal-content">
+        <button
+          type="button"
+          class="modal-close"
+          id="modalClose"
+          aria-label="Close certificate"
+        >
+          &times;
+        </button>
+        <img src="" alt="Certificate" id="modalImage" />
+        <div class="modal-caption-bar">
+          <span id="modalCertTitle"></span>
+          <div class="modal-nav-btns">
+            <button type="button" class="chip-btn" id="modalCertPrev">
+              Prev
+            </button>
+            <button type="button" class="chip-btn" id="modalCertNext">
+              Next
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal-overlay"
+      id="projectModal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Project details"
+    >
+      <div class="project-modal-card">
+        <button
+          type="button"
+          class="modal-close"
+          id="projectModalClose"
+          aria-label="Close project details"
+        >
+          &times;
+        </button>
+        <img class="project-modal-img" id="projectModalImage" alt="" hidden />
+        <span class="section-kicker" id="projectModalCategory"></span>
+        <h3 id="projectModalTitle"></h3>
+        <p class="project-modal-summary" id="projectModalDesc"></p>
+        <div class="project-modal-section">
+          <h4>Highlights</h4>
+          <ul id="projectModalHighlights"></ul>
+        </div>
+        <div class="project-modal-section">
+          <h4>Tech Stack</h4>
+          <div class="explorer-tags" id="projectModalStack"></div>
+        </div>
+        <a
+          class="cta-btn cta-btn-primary project-modal-link"
+          id="projectModalLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        ></a>
+      </div>
+    </div>
+
+    <!-- ===== CONTACT FOOTER ===== -->
+    <footer class="contact" id="contact">
+      <div class="footer-content">
+        <span class="footer-kicker" data-i18n="contactKicker"
+          >09 / CONNECT</span
+        >
+        <h2 data-i18n="contactTitle">Contact Me</h2>
+        <div class="footer-email-row">
+          <a href="mailto:dhanniftikhar@gmail.com" class="footer-email-link">
+            dhanniftikhar@gmail.com
+          </a>
+          <button type="button" class="copy-email-btn" id="copyEmailBtn">
+            Copy Email
+          </button>
+        </div>
+
+        <div class="social-media" id="socialMedia">
+          <a
+            href="https://www.linkedin.com/in/rezky-wildan-ifthikhar-bb8b1542a"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <img
+              src="../ASSETS/contact-icon/linkedin.png"
+              alt="LinkedIn"
+              width="20"
+              height="20"
+            />
+          </a>
+          <a
+            href="https://github.com/dhanniftikhar"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            <img
+              src="../ASSETS/contact-icon/github.png"
+              alt="GitHub"
+              width="20"
+              height="20"
+              class="footer-github-icon"
+            />
+          </a>
+          <a
+            href="https://wa.me/6289606797671"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+          >
+            <img
+              src="../ASSETS/contact-icon/whatsapp.png"
+              alt="WhatsApp"
+              width="20"
+              height="20"
+            />
+          </a>
+        </div>
+
+        <p class="footer-copy">
+          Rezky Wildan Ifthikhar, SMKN 26 Jakarta (SIJA)
+        </p>
+      </div>
+    </footer>
+
+    <!-- ===== CURVED-NOTCH FLOATING NAVIGATION DOCK ===== -->
+    <nav class="notch-nav" id="mainNav" aria-label="Primary navigation">
+      <div class="notch-nav-shell" id="notchShell">
+        <svg class="notch-svg" id="notchSvg" aria-hidden="true">
+          <path id="notchPath" d=""></path>
+        </svg>
+        <div
+          class="notch-indicator"
+          id="notchIndicator"
+          aria-hidden="true"
+        ></div>
+
+        <a
+          href="#home"
+          class="notch-item is-active"
+          data-section="home"
+          aria-current="page"
+        >
+          <span class="notch-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3.2 3 10.6V21h6.2v-5.6h5.6V21H21V10.6L12 3.2Z" />
+            </svg>
+          </span>
+          <span class="notch-label" data-i18n="navHome">Home</span>
+        </a>
+
+        <a href="#whoami" class="notch-item" data-section="whoami">
+          <span class="notch-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2.2c-4.4 0-8 2.2-8 5V21h16v-1.8c0-2.8-3.6-5-8-5Z"
+              />
+            </svg>
+          </span>
+          <span class="notch-label" data-i18n="navIdentity">Identity</span>
+        </a>
+
+        <a href="#skills" class="notch-item" data-section="skills">
+          <span class="notch-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M8.7 16.6 4.1 12l4.6-4.6L7.3 6l-6 6 6 6 1.4-1.4Zm6.6 0 4.6-4.6-4.6-4.6L16.7 6l6 6-6 6-1.4-1.4Z"
+              />
+            </svg>
+          </span>
+          <span class="notch-label" data-i18n="navSkills">Skills</span>
+        </a>
+
+        <a href="#projects" class="notch-item" data-section="projects">
+          <span class="notch-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4 19h4v-7H4v7Zm6 0h4V5h-4v14Zm6 0h4v-10h-4v10Z" />
+            </svg>
+          </span>
+          <span class="notch-label" data-i18n="navProjects">Projects</span>
+        </a>
+
+        <a href="#achievement" class="notch-item" data-section="achievement">
+          <span class="notch-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2a6.5 6.5 0 0 0-3.5 12v8l3.5-2.1L15.5 22v-8A6.5 6.5 0 0 0 12 2Zm0 9.5a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"
+              />
+            </svg>
+          </span>
+          <span class="notch-label" data-i18n="navAwards">Certs</span>
+        </a>
+
+        <a href="#contact" class="notch-item" data-section="contact">
+          <span class="notch-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-13Zm2.3.5L12 11.2 18.7 6H5.3Zm13.7 2.2-7 5.4-7-5.4v10.3c0 .3.2.5.5.5h13c.3 0 .5-.2.5-.5V8.2Z"
+              />
+            </svg>
+          </span>
+          <span class="notch-label" data-i18n="navContact">Contact</span>
+        </a>
+      </div>
+    </nav>
+
+    <script src="../JS/port.js"></script>
+  </body>
+</html>
